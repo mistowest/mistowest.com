@@ -148,7 +148,7 @@ const experiences = [
 
 function Index() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div className="portfolio-shell min-h-screen overflow-x-hidden bg-background text-foreground">
       <Nav />
       <Hero />
       <About />
@@ -186,7 +186,7 @@ function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition-all ${
         scrolled || open ? "border-b border-border bg-background/85 backdrop-blur" : "bg-transparent"
       }`}
     >
@@ -202,7 +202,7 @@ function Nav() {
         </a>
         <nav className="hidden items-center gap-8 md:flex">
           {links.map(([l, h]) => (
-            <a key={h} href={h} className="hover-underline font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground">
+            <a key={h} href={h} className="nav-link hover-underline font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground">
               {l}
             </a>
           ))}
@@ -265,9 +265,9 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen items-center px-4 pt-24 sm:px-6">
+    <section id="top" className="hero-section relative flex min-h-screen items-center px-4 pt-24 sm:px-6">
       <BgGrid />
-      <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[1.3fr_1fr] md:items-center">
+      <div className="hero-layout mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[1.3fr_1fr] md:items-center">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1">
             <span className="relative flex h-1.5 w-1.5">
@@ -277,7 +277,7 @@ function Hero() {
             <span className="font-mono text-[10px] uppercase tracking-widest">Full Stack Developer</span>
           </div>
 
-          <h1 className="mt-8 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl">
+          <h1 className="hero-title mt-8 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl">
             WESLEY
             <br />
             <span className="relative inline-block">
@@ -340,7 +340,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-sm">
+        <div className="hero-portrait relative mx-auto w-full max-w-sm">
           <div className="absolute -inset-4 -z-10 rounded-2xl border border-border" />
           <div className="absolute -inset-8 -z-20 rounded-2xl border border-border/50" />
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
@@ -386,7 +386,7 @@ function BgGrid() {
 
 function SectionTitle({ n, title }: { n: string; title: string }) {
   return (
-    <div className="mb-12 text-center">
+    <div className="section-heading mb-12 text-center">
       <p className="section-label text-accent-cyan">_{n}</p>
       <h2 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">{title}</h2>
       <div className="mx-auto mt-3 h-[2px] w-16 bg-accent-cyan" />
@@ -494,7 +494,7 @@ function Projects() {
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex flex-col gap-5 rounded-lg border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground sm:flex-row sm:items-start"
+                className="project-card group flex flex-col gap-5 rounded-lg border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground sm:flex-row sm:items-start"
               >
                 <span className="font-mono text-xs text-muted-foreground sm:pt-1">{p.id}</span>
                 {p.logo ? (
@@ -896,7 +896,7 @@ function Footer() {
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg border border-border bg-card p-6 transition-colors ${className}`}>
+    <div className={`portfolio-card rounded-lg border border-border bg-card p-6 transition-colors ${className}`}>
       {children}
     </div>
   );
